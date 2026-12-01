@@ -70,6 +70,31 @@ $ dsh pi-signin
 Choice [1]:
 ```
 
+## Setting a model's context limit
+
+The sign-in only stores the credential; the profile that uses the model,
+such as `web`, sets its context limit, in that profile's patch,
+`~/.dsh/profiles/<profile>/cordis.patch.yml`. llm-pi-ai's catalog sizes
+each model as pi-ai lists it, such as 272,000 tokens for most of the
+`openai-codex` route's, which may be less than a subscription allows. A
+row for `llm-pi-ai` overrides it, model by model:
+
+```yaml
+- id: llm-pi-ai
+  config:
+    providers:
+      openai-codex:
+        modelOverrides:
+          gpt-6.2-sol:
+            contextWindow: 1000000
+          gpt-6-astra:
+            contextWindow: 1000000
+```
+
+The overrides are read when dsh starts, so restart it after a change. An
+id the installed catalog does not list changes nothing, without an error,
+so confirm the new size in the web UI's model picker.
+
 ## Developing
 
 ```
