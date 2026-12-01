@@ -1,0 +1,3 @@
+# dsh is a release candidate, newer than the release age pnpm waits for.
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
